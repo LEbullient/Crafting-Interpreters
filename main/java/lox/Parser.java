@@ -5,7 +5,7 @@ to verify the feasibility of the contract, check whether it's consistent across 
 think in code first. after finish implementing, you  will see the connection between code and grammar
 */
 
-package main.java.lox;
+package lox;
 
 import static main.java.lox.TokenType.*;
 

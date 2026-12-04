@@ -1,4 +1,4 @@
-package main.java.lox;
+package lox;
 
 import static main.java.lox.TokenType.*;
 
