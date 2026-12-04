@@ -7,7 +7,7 @@ think in code first. after finish implementing, you  will see the connection bet
 
 package lox;
 
-import static main.java.lox.TokenType.*;
+import static lox.TokenType.*;
 
 import java.util.List;
 

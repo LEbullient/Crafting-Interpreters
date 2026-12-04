@@ -1,6 +1,6 @@
 package lox;
 
-import static main.java.lox.TokenType.*;
+import static lox.TokenType.*;
 
 import java.util.ArrayList;
 import java.util.HashMap;
