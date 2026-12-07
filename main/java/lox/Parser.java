@@ -5,9 +5,9 @@ to verify the feasibility of the contract, check whether it's consistent across 
 think in code first. after finish implementing, you  will see the connection between code and grammar
 */
 
-package main.java.lox;
+package lox;
 
-import static main.java.lox.TokenType.*;
+import static lox.TokenType.*;
 
 import java.util.List;
 
@@ -116,7 +116,11 @@ class Parser {
   }
 
   private Expr parseLiteral() {
-    Expr expr = new Expr.Literal(tokens.get(ptr).literal);
+    Expr expr;
+    if (tokens.get(ptr).type == TRUE) expr = new Expr.Literal(true);
+    else if (tokens.get(ptr).type == FALSE) expr = new Expr.Literal(false);
+    else if (tokens.get(ptr).type == NIL) expr = new Expr.Literal(null);
+    else expr = new Expr.Literal(tokens.get(ptr).literal);
     ptr++;
     return expr;
   }

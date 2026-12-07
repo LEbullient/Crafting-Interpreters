@@ -1,4 +1,4 @@
-package main.java.lox;
+package lox;
 
 public class Token {
   final String lexeme;
