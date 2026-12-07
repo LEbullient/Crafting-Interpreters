@@ -214,7 +214,7 @@ class Scanner {
     String lexeme = source.substring(start, current);
 
     TokenType type = keywords.get(lexeme);
-    if (type == null) addToken(IDENTIFIER);
-    else addToken(type);
+    if (type == null) addToken(IDENTIFIER); // e.g. int_1, str_1
+    else addToken(type); // e.g. true, nil
   }
 }
