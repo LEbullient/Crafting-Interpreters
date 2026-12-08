@@ -41,8 +41,8 @@ class Parser {
     Expr expr = parseComparison();
 
     while (match(EQUAL_EQUAL, BANG_EQUAL)) {
-      ptr++;
-      expr = new Expr.Binary(expr, tokens.get(ptr-1), parseComparison());
+      Token operator = advance();
+      expr = new Expr.Binary(expr, operator, parseComparison());
     }
 
     return expr;
@@ -52,8 +52,8 @@ class Parser {
     Expr expr = parseTerm();
 
     while (match(LESS, LESS_EQUAL, GREATER, GREATER_EQUAL)) {
-      ptr++;
-      expr = new Expr.Binary(expr, tokens.get(ptr-1), parseTerm());
+      Token operator = advance();
+      expr = new Expr.Binary(expr, operator, parseTerm());
     }
 
     return expr;
@@ -63,8 +63,8 @@ class Parser {
     Expr expr = parseFactor();
 
     while (match(PLUS, MINUS)) {
-      ptr++;
-      expr = new Expr.Binary(expr, tokens.get(ptr-1), parseFactor());
+      Token operator = advance();
+      expr = new Expr.Binary(expr, operator, parseFactor());
     }
 
     return expr;
@@ -74,8 +74,8 @@ class Parser {
     Expr expr = parseSingle();
 
     while (match(STAR, SLASH)) {
-      ptr++;
-      expr = new Expr.Binary(expr, tokens.get(ptr-1), parseSingle());
+      Token operator = advance();
+      expr = new Expr.Binary(expr, operator, parseSingle());
     }
 
     return expr;
@@ -97,11 +97,11 @@ class Parser {
   }
 
   private Expr parseParen() {
-    ptr++;
+    advance(); // consumes left paren
     Expr expr = parseExpr();
 
     if (match(RIGHT_PAREN)) {
-      ptr++;
+      advance();
     } else {
       throw new RuntimeException("expect ')'");
     }
@@ -110,14 +110,14 @@ class Parser {
   }
 
   private Expr parseUnary() {
-    ptr++;
-    Expr expr = new Expr.Unary(tokens.get(ptr-1), parseSingle());
+    Token operator = advance();
+    Expr expr = new Expr.Unary(operator, parseSingle());
     return expr;
   }
 
   private Expr parseLiteral() {
     Expr expr = new Expr.Literal(tokens.get(ptr).literal);
-    ptr++;
+    advance();
     return expr;
   }
  
@@ -128,5 +128,9 @@ class Parser {
       }
     }
     return false;
+  }
+
+  private Token advance() {
+    return tokens.get(ptr++);
   }
 }
