@@ -116,7 +116,21 @@ class Parser {
   }
 
   private Expr parseLiteral() {
-    Expr expr = new Expr.Literal(tokens.get(ptr).literal);
+    Expr expr;
+    switch (tokens.get(ptr).type) {
+      case TRUE:
+        expr = new Expr.Literal(true);
+        break;
+      case FALSE:
+        expr = new Expr.Literal(false);
+        break;
+      case NIL:
+        expr = new Expr.Literal(null);
+        break;
+      default:
+        expr = new Expr.Literal(tokens.get(ptr).literal);
+        break;
+    }
     advance();
     return expr;
   }

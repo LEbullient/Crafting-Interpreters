@@ -10,6 +10,8 @@ import java.util.List;
 
 public class Lox {
   static boolean hadError = false;
+  static boolean hadRuntimeError = false;
+  private static final Interpreter interpreter = new Interpreter();
 
   public static void main(String[] args) throws IOException {
     if (args.length > 1) {
@@ -28,6 +30,7 @@ public class Lox {
     String source = Files.readString(Paths.get(path));
     run(source);
     if (hadError) System.exit(65);
+    if (hadRuntimeError) System.exit(70);
   }
 
   // interactive mode
@@ -40,7 +43,9 @@ public class Lox {
       String line = reader.readLine();
       if (line == null) break;
       run(line);
+      // in REPL mode, we don't care about errors. We just let users input new code and keep going
       hadError = false;
+      hadRuntimeError = false;
     }
   }
 
@@ -48,13 +53,18 @@ public class Lox {
   private static void run(String source) {
     Scanner scanner = new Scanner(source);
     List<Token> tokens = scanner.scanTokens();
+    System.out.println("\ntokens:");
     for (Token token : tokens) {
       System.out.println(token);
     }
 
     Parser parser = new Parser(tokens);
     Expr expr = parser.parse();
+    if (hadError) return;
+    System.out.println("\nast tree:");
     System.out.println(new AstPrinter().print(expr));
+
+    interpreter.interpret(expr);
   }
 
   static void error(int line, String message) {
@@ -70,6 +80,9 @@ public class Lox {
     hadError = true;
   }
 
-
+  static void runtimeError(RuntimeError error) {
+    System.out.println("[line " + error.token.line + "] RuntimeError : " + error.getMessage());
+    hadRuntimeError = true;
+  }
 
 }
