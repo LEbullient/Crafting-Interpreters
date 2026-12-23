@@ -49,8 +49,9 @@ class Interpreter implements Expr.Visitor<Object> {
         return -(double)right;
       case BANG:
         return !isTrue(right);
-    }    
-    return null;
+      default:
+        throw new CompilerInternalError("unexpected operator in unary expression: " + expr.operator.type);
+    }
   }
 
   // in Lox, only nil and false are false-y, other objects are all true-y
@@ -106,8 +107,9 @@ class Interpreter implements Expr.Visitor<Object> {
       case GREATER_EQUAL:
         checkOperandType(expr.operator, left, right);
         return (double)left >= (double)right;
+      default:
+        throw new CompilerInternalError("unexpected operator in binary expression: " + expr.operator.type);
     }
-    return null;
   }
 
   private boolean isEqual(Object obj1, Object obj2) {
