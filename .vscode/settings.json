@@ -4,5 +4,12 @@
   ],
   "java.project.referencedLibraries": [
     "/Users/lilian/Documents/craftingInterpreters/lib/junit-platform-console-standalone-6.1.3.jar"
+  ],
+  "java.configuration.runtimes": [
+    {
+      "name": "JavaSE-21",
+      "path": "/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home",
+      "default": true
+    }
   ]
 }

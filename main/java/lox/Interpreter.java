@@ -45,12 +45,13 @@ class Interpreter implements Expr.Visitor<Object> {
     Object right = evaluate(expr.right);
     switch (expr.operator.type) {
       case MINUS:
-        checkOperandType(expr.operator, right);
+        checkOperandIsDouble(expr.operator, right);
         return -(double)right;
       case BANG:
         return !isTrue(right);
-    }    
-    return null;
+      default:
+        throw new CompilerInternalError("unexpected operator in unary expression: " + expr.operator.type);
+    }
   }
 
   // in Lox, only nil and false are false-y, other objects are all true-y
@@ -62,7 +63,7 @@ class Interpreter implements Expr.Visitor<Object> {
     }
   } 
 
-  private void checkOperandType(Token operator, Object operand) {
+  private void checkOperandIsDouble(Token operator, Object operand) {
     if (operand instanceof Double) return;
     else throw new RuntimeError(operator, "Operand must be a number");
   }
@@ -82,32 +83,33 @@ class Interpreter implements Expr.Visitor<Object> {
           throw new RuntimeError(expr.operator, "Operands must be two numbers or two strings.");
         }
       case MINUS:
-        checkOperandType(expr.operator, left, right);
+        checkOperandAreDoubles(expr.operator, left, right);
         return (double)left - (double)right;
       case STAR:
-        checkOperandType(expr.operator, left, right);
+        checkOperandAreDoubles(expr.operator, left, right);
         return (double)left * (double)right;
       case SLASH:
-        checkOperandType(expr.operator, left, right);
+        checkOperandAreDoubles(expr.operator, left, right);
         return (double)left / (double)right;
       case EQUAL_EQUAL:
         return isEqual(left, right);
       case BANG_EQUAL:
         return !isEqual(left, right);
       case LESS:
-        checkOperandType(expr.operator, left, right);
+        checkOperandAreDoubles(expr.operator, left, right);
         return (double)left < (double)right;
       case LESS_EQUAL:
-        checkOperandType(expr.operator, left, right);
+        checkOperandAreDoubles(expr.operator, left, right);
         return (double)left <= (double)right;
       case GREATER:
-        checkOperandType(expr.operator, left, right);
+        checkOperandAreDoubles(expr.operator, left, right);
         return (double)left > (double)right;
       case GREATER_EQUAL:
-        checkOperandType(expr.operator, left, right);
+        checkOperandAreDoubles(expr.operator, left, right);
         return (double)left >= (double)right;
+      default:
+        throw new CompilerInternalError("unexpected operator in binary expression: " + expr.operator.type);
     }
-    return null;
   }
 
   private boolean isEqual(Object obj1, Object obj2) {
@@ -120,7 +122,7 @@ class Interpreter implements Expr.Visitor<Object> {
     return obj1.equals(obj2); // java throws error if obj1 is null; returns false if obj2 is null
   }
 
-  private void checkOperandType(Token operator, Object operand1, Object operand2) {
+  private void checkOperandAreDoubles(Token operator, Object operand1, Object operand2) {
     if (operand1 instanceof Double && operand2 instanceof Double) return;
     else throw new RuntimeError(operator, "Operands must be two numbers.");
   }
